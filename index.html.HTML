@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>اطلب صنايعى - منصة الخدمات المنزلية</title>
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(145deg, #0b1120 0%, #0f172a 100%);
+    min-height: 100vh;
+    color: #eef2ff;
+    padding: 12px;
+  }
+
+  .container {
+    max-width: 750px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Announcement Banner - Fixed on main page */
+  .announcement-banner {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: #0f172a;
+    padding: 12px 20px;
+    border-radius: 60px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    word-break: break-word;
+  }
+  .announcement-banner i {
+    font-size: 1.2rem;
+  }
+
+  /* Cards */
+  .card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(4px);
+    border-radius: 28px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 215, 120, 0.2);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+    border-color: #f59e0b66;
+  }
+
+  /* Instructions - side by side (horizontal layout) */
+  .instructions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+  }
+  .instruct-card {
+    flex: 1;
+    min-width: 160px;
+    background: rgba(30, 41, 59, 0.8);
+    border-radius: 20px;
+    padding: 12px;
+    border-right: 3px solid #f59e0b;
+  }
+  .instruct-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #f59e0b;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .instruct-text {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+    padding-right: 10px;
+  }
+  .instruct-text p {
+    margin: 3px 0;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffb347, #ffdd77);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    color: #facc15;
+    margin: 10px 0;
+  }
+
+  button, .btn-like {
+    width: 100%;
+    padding: 14px 0;
+    margin: 8px 0;
+    border: none;
+    border-radius: 60px;
+    background: linear-gradient(95deg, #f59e0b, #f97316);
+    color: #0f172a;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 5px 12px rgba(245, 158, 11, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  button i { font-size: 1.2rem; }
+  button:hover { transform: scale(0.97); background: linear-gradient(95deg, #f97316, #f59e0b); }
+  button:active { transform: scale(0.96); }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 8px 0;
+    border-radius: 60px;
+    border: none;
+    background: #1e293b;
+    color: #f1f5f9;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s;
+    border: 1px solid #334155;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+    background: #0f172a;
+  }
+  textarea { border-radius: 24px; resize: vertical; }
+
+  .hidden { display: none; }
+
+  /* Vertical Categories */
+  .categories-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .cat-btn {
+    width: 100%;
+    background: #1e293b;
+    color: #cbd5e1;
+    justify-content: flex-start;
+    padding: 14px 20px;
+    gap: 15px;
+    font-size: 1rem;
+  }
+  .cat-btn i { font-size: 1.2rem; width: 28px; }
+  .cat-btn:hover {
+    background: linear-gradient(95deg, #f59e0b, #f97316);
+    color: #0f172a;
+    transform: translateX(5px);
+  }
+
+  .worker-card { background: #111827dd; border-right: 4px solid #f59e0b; }
+  .status-badge { display: inline-block; padding: 4px 12px; border-radius: 40px; font-size: 0.75rem; font-weight: bold; background: #1f2937; }
+  .available { color: #4ade80; }
+  .busy { color: #f87171; }
+  .flex-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .flex-btns button { margin: 0; padding: 10px; font-size: 0.85rem; }
+
+  /* Rating section */
+  .rating-section {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed #f59e0b55;
+  }
+  .rating-title { font-size: 0.85rem; margin-bottom: 12px; color: #ffdd99; display: flex; align-items: center; gap: 8px; }
+  .rating-buttons-group { display: flex; gap: 15px; margin: 12px 0; flex-wrap: wrap; }
+  .rating-up { background: linear-gradient(95deg, #059669, #10b981); flex: 1; }
+  .rating-down { background: linear-gradient(95deg, #dc2626, #ef4444); flex: 1; }
+  .client-phone-input, .reason-input { background: #0f172a; border: 1px solid #f59e0b; }
+  .rating-score { font-weight: bold; background: #f59e0b20; padding: 4px 12px; border-radius: 40px; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+
+  /* Admin panel */
+  .admin-data-grid { background: #0a0f1c; border-radius: 28px; padding: 0.5rem; margin-top: 1rem; }
+  .admin-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #1e293b; margin: 12px 0; padding: 12px 16px; border-radius: 60px; gap: 10px; }
+  .admin-info { flex: 3; font-size: 0.85rem; word-break: break-word; }
+  .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .admin-actions button { width: auto; padding: 8px 18px; margin: 0; font-size: 0.75rem; }
+  .logout-icon { background: #334155; box-shadow: none; }
+  .logout-icon:hover { background: #475569; }
+  
+  /* Toast */
+  .toast-msg {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293bdd;
+    backdrop-filter: blur(12px);
+    color: #facc15;
+    padding: 12px 20px;
+    border-radius: 50px;
+    z-index: 999;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border: 1px solid #f59e0b;
+    animation: fadeOutUp 6s forwards;
+    pointer-events: none;
+    text-align: center;
+    max-width: 90vw;
+    width: auto;
+    white-space: normal;
+  }
+  @keyframes fadeOutUp {
+    0% { opacity: 1; transform: translateX(-50%) translateY(0);}
+    20% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-40px); visibility: hidden; }
+  }
+  
+  footer { text-align: center; font-size: 0.65rem; opacity: 0.6; margin: 1.5rem 0 0.5rem; }
+  .rating-badge { background: #f59e0b; color: #0f172a; padding: 2px 10px; border-radius: 30px; font-weight: bold; display: inline-block; margin-right: 8px; font-size: 0.8rem; }
+  hr { border-color: #334155; margin: 12px 0; }
+  .inquiry-section { margin-top: 20px; padding: 15px; background: #0f172a80; border-radius: 28px; border: 1px solid #f59e0b40; }
+  .small-text { font-size: 0.7rem; color: #94a3b8; }
+  .edit-announcement { margin-top: 15px; padding: 12px; background: #1e293b; border-radius: 20px; }
+  
+  /* Responsive */
+  @media (max-width: 550px) {
+    body { padding: 8px; }
+    .card { padding: 1rem; }
+    h2 { font-size: 1.4rem; }
+    button { padding: 12px 0; font-size: 0.9rem; }
+    .cat-btn { padding: 12px 16px; }
+    .rating-buttons-group button { font-size: 0.8rem; }
+    .instruct-card { min-width: 140px; }
+    .instruct-text { font-size: 0.7rem; }
+  }
+  @media (max-width: 400px) {
+    .instructions-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Announcement Banner - Always visible on main page only, but we keep it in DOM and control visibility -->
+  <div id="announcementBanner" class="announcement-banner" style="display: flex;">
+    <i class="fas fa-bullhorn"></i>
+    <span id="announcementText">مرحباً بك في منصة اطلب صنايعى - خدمات منزلية موثوقة</span>
+  </div>
+
+  <!-- HOME -->
+  <div id="home">
+    <div class="card" style="text-align:center; padding:1.5rem 1rem;">
+      <i class="fas fa-tools" style="font-size: 2.5rem; color:#f59e0b;"></i>
+      <h2>اطلب صنايعى</h2>
+      <p style="margin-bottom: 1rem; font-size: 0.9rem;">احترافية · تقييم موثوق · سرعة</p>
+      
+      <!-- Instructions side by side (horizontal) -->
+      <div class="instructions-row">
+        <div class="instruct-card">
+          <div class="instruct-title"><i class="fas fa-user-circle"></i> للعميل</div>
+          <div class="instruct-text">
+            <p>• اختر الخدمة المطلوبة</p>
+            <p>• تصفح الصنايعية وتقييماتهم</p>
+            <p>• تواصل عبر رقم الهاتف</p>
+            <p>• قم بتقييم الصنايعي (+1/-1)</p>
+            <p>• أرسل استفسارك للأدمن</p>
+          </div>
+        </div>
+        <div class="instruct-card">
+          <div class="instruct-title"><i class="fas fa-hard-hat"></i> للصنايعي</div>
+          <div class="instruct-text">
+            <p>• سجل ببياناتك (رقم 11 رقم)</p>
+            <p>• انتظر موافقة الأدمن</p>
+            <p>• سجل الدخول بالرقم والكود</p>
+            <p>• غيّر حالتك (متاح/مشغول)</p>
+            <p>• نقاط التقييم تظهر في ملفك</p>
+          </div>
+        </div>
+      </div>
+      
+      <button onclick="show('client')"><i class="fas fa-user"></i> عميل · اطلب صنايعي</button>
+      <button onclick="show('workerForm')"><i class="fas fa-hard-hat"></i> تسجيل صنايعي جديد</button>
+      <button onclick="show('workerLogin')"><i class="fas fa-sign-in-alt"></i> دخول الصنايعي</button>
+      <button onclick="show('adminLogin')"><i class="fas fa-crown"></i> لوحة الإدارة</button>
+    </div>
+  </div>
+
+  <!-- CLIENT -->
+  <div id="client" class="hidden">
+    <div class="card">
+      <h2><i class="fas fa-wrench"></i> اختر الخدمة</h2>
+      <div id="catsVertical" class="categories-vertical"></div>
+      
+      <div class="inquiry-section">
+        <div class="rating-title"><i class="fas fa-question-circle"></i> لديك استفسار أو اقتراح؟</div>
+        <textarea id="inquiryMsg" rows="2" placeholder="اكتب استفسارك هنا..." style="border-radius: 20px;"></textarea>
+        <input type="tel" id="inquiryPhone" placeholder="رقم هاتفك (11 رقم)" maxlength="11">
+        <button onclick="sendInquiry()" style="background: #3b82f6;"><i class="fas fa-paper-plane"></i> إرسال الاستفسار للأدمن</button>
+      </div>
+      
+      <button class="logout-icon" onclick="show('home')"><i class="fas fa-arrow-right"></i> رجوع للرئيسية</button>
+    </div>
+  </div>
+
+  <!-- WORKERS LIST -->
+  <div id="workersPage" class="hidden">
+    <div class="card">
+      <h2><i class="fas fa-users"></i> الصنايعية المتاحون</h2>
+      <div id="workers"></div>
+      <button class="logout-icon" onclick="show('client')"><i class="fas fa-arrow-right"></i> رجوع للخدمات</button>
+    </div>
+  </div>
+
+  <!-- REGISTER FORM -->
+  <div id="workerForm" class="hidden">
+    <div class="card">
+      <h2><i class="fas fa-user-plus"></i> تسجيل صنايعي</h2>
+      <input id="name" placeholder="الاسم الكامل" autocomplete="off">
+      <input id="phone" placeholder="رقم الهاتف (11 رقم)" type="tel" maxlength="11">
+      <input id="address" placeholder="عنوان العمل (المنطقة)">
+      <select id="category">
+        <option>سباكة</option><option>نجارة</option><option>دهانات وديكور</option><option>صيانة تكييف</option><option>حدادة</option><option>اعمال بناء</option><option>اصلاح اجهزة كهربائية</option>
+      </select>
+      <textarea id="bio" rows="2" placeholder="نبذة عن خبراتك ومهاراتك"></textarea>
+      <button onclick="registerWorker()"><i class="fas fa-save"></i> تسجيل</button>
+      <button class="logout-icon" onclick="show('home')"><i class="fas fa-times"></i> إلغاء</button>
+    </div>
+  </div>
+
+  <!-- WORKER LOGIN -->
+  <div id="workerLogin" class="hidden">
+    <div class="card">
+      <h2><i class="fas fa-lock"></i> دخول الصنايعي</h2>
+      <input id="loginPhone" placeholder="رقم الهاتف (11 رقم)" type="tel" maxlength="11">
+      <input id="loginPin" placeholder="الكود السري" type="password">
+      <button onclick="workerLogin()"><i class="fas fa-key"></i> دخول</button>
+      <button class="logout-icon" onclick="show('home')">رجوع</button>
+    </div>
+  </div>
+
+  <!-- WORKER DASHBOARD -->
+  <div id="workerDash" class="hidden">
+    <div class="card">
+      <h2><i class="fas fa-id-card"></i> لوحة الصنايعي</h2>
+      <p id="workerName" style="font-size:1.2rem; font-weight:bold;"></p>
+      <p id="workerStatus" class="status-badge"></p>
+      <p id="workerRatingPanel" class="rating-score"><i class="fas fa-star"></i> <span id="dashboardRating">0</span> نقطة</p>
+      <div class="flex-btns">
+        <button onclick="setStatus('available')"><i class="fas fa-circle" style="color:#4ade80;"></i> متاح</button>
+        <button onclick="setStatus('busy')"><i class="fas fa-circle" style="color:#f87171;"></i> مشغول</button>
+      </div>
+      <button class="logout-icon" onclick="logoutWorker()"><i class="fas fa-sign-out-alt"></i> خروج من الحساب</button>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN -->
+  <div id="adminLogin" class="hidden">
+    <div class="card">
+      <h2><i class="fas fa-shield-alt"></i> دخول الأدمن</h2>
+      <input id="adminCode" placeholder="كود الدخول" type="password">
+      <button onclick="checkAdmin()"><i class="fas fa-unlock-alt"></i> تأكيد</button>
+      <button class="logout-icon" onclick="show('home')">رجوع</button>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="admin" class="hidden">
+    <div class="card">
+      <h2><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button onclick="loadRequests()" style="flex:1; font-size:0.8rem;"><i class="fas fa-clipboard-list"></i> طلبات التسجيل</button>
+        <button onclick="loadAll()" style="flex:1; font-size:0.8rem;"><i class="fas fa-people-arrows"></i> كل الصنايعية</button>
+        <button onclick="loadRatingRequests()" style="flex:1; font-size:0.8rem;"><i class="fas fa-star-half-alt"></i> طلبات التقييم</button>
+        <button onclick="loadInquiries()" style="flex:1; font-size:0.8rem;"><i class="fas fa-envelope"></i> استفسارات</button>
+      </div>
+      
+      <!-- Edit Announcement Section -->
+      <div class="edit-announcement">
+        <div class="rating-title"><i class="fas fa-edit"></i> تعديل النص الإعلاني (يظهر في الواجهة الرئيسية)</div>
+        <textarea id="adminAnnouncementText" rows="2" placeholder="اكتب النص الإعلاني الجديد..." style="border-radius: 20px;"></textarea>
+        <button onclick="updateAnnouncement()" style="background: #8b5cf6;"><i class="fas fa-save"></i> تحديث الإعلان</button>
+      </div>
+      
+      <div id="adminContent" class="admin-data-grid"></div>
+      <button class="logout-icon" onclick="adminLogout()"><i class="fas fa-door-open"></i> خروج من الأدمن</button>
+    </div>
+  </div>
+</div>
+<footer>🔧 اطلب صنايعى · تقييم +1/-1 · إشعارات 6 ثوانٍ · استفسارات العملاء</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, query, where, updateDoc, deleteDoc, doc, getDoc, orderBy, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBMIaVlU57wtvb3u_PuciaXilGlG6Fwtm8",
+  authDomain: "salahaly-738e4.firebaseapp.com",
+  projectId: "salahaly-738e4"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let currentWorkerId = null;
+
+function validatePhone(phone) {
+  const cleaned = phone.replace(/\D/g, '');
+  return cleaned.length === 11 && /^\d+$/.test(cleaned);
+}
+
+function showToast(msg, isError = false, duration = 6000) {
+  const toast = document.createElement('div');
+  toast.className = 'toast-msg';
+  toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${msg}`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), duration);
+}
+
+// Load announcement from Firestore and ensure it's visible on home
+async function loadAnnouncement() {
+  try {
+    const docRef = doc(db, "settings", "announcement");
+    const docSnap = await getDoc(docRef);
+    const banner = document.getElementById("announcementBanner");
+    if (docSnap.exists()) {
+      document.getElementById("announcementText").innerText = docSnap.data().text;
+    } else {
+      document.getElementById("announcementText").innerText = "مرحباً بك في منصة اطلب صنايعى - خدمات منزلية موثوقة";
+    }
+    // Always show banner on main page, hide on other pages via CSS later in show() function
+  } catch(e) { console.error(e); }
+}
+
+window.updateAnnouncement = async function() {
+  const newText = document.getElementById("adminAnnouncementText").value.trim();
+  if(!newText) { showToast("الرجاء إدخال نص إعلاني", true); return; }
+  try {
+    await setDoc(doc(db, "settings", "announcement"), { text: newText, updatedAt: new Date().toISOString() });
+    showToast("تم تحديث الإعلان بنجاح", false);
+    document.getElementById("announcementText").innerText = newText;
+    document.getElementById("adminAnnouncementText").value = "";
+  } catch(e) { showToast("فشل التحديث", true); }
+};
+
+window.show = function(id) {
+  // Control banner visibility: only visible on home page
+  const banner = document.getElementById("announcementBanner");
+  if (id === 'home') {
+    banner.style.display = "flex";
+    currentWorkerId = null;
+    document.getElementById('adminCode').value = '';
+    document.getElementById('loginPhone').value = '';
+    document.getElementById('loginPin').value = '';
+    loadAnnouncement();
+  } else {
+    banner.style.display = "none";
+  }
+  
+  document.querySelectorAll(".container > div").forEach(d => d.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  if(id === "client") { loadVerticalCategories(); }
+  if(id === "admin") { loadRequests(); loadAnnouncementForAdmin(); }
+};
+
+async function loadAnnouncementForAdmin() {
+  try {
+    const docRef = doc(db, "settings", "announcement");
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      document.getElementById("adminAnnouncementText").placeholder = "الإعلان الحالي: " + docSnap.data().text;
+    } else {
+      document.getElementById("adminAnnouncementText").placeholder = "الإعلان الحالي: مرحباً بك في منصة اطلب صنايعى";
+    }
+  } catch(e) {}
+}
+
+const fullCategories = [
+  { name: "سباكة", icon: "fa-faucet" },
+  { name: "نجارة", icon: "fa-hammer" },
+  { name: "دهانات وديكور", icon: "fa-paint-roller" },
+  { name: "صيانة تكييف", icon: "fa-wind" },
+  { name: "حدادة", icon: "fa-industry" },
+  { name: "اعمال بناء", icon: "fa-hard-hat" },
+  { name: "اصلاح اجهزة كهربائية", icon: "fa-microchip" }
+];
+
+function loadVerticalCategories() {
+  const container = document.getElementById("catsVertical");
+  let html = "";
+  fullCategories.forEach(cat => {
+    html += `<button class="cat-btn" onclick="loadWorkers('${cat.name}')"><i class="fas ${cat.icon}"></i> ${cat.name}</button>`;
+  });
+  container.innerHTML = html;
+}
+
+window.loadWorkers = async function(cat) {
+  show("workersPage");
+  const workersDiv = document.getElementById("workers");
+  workersDiv.innerHTML = `<div style="text-align:center;"><i class="fas fa-spinner fa-pulse"></i> جاري التحميل...</div>`;
+  try {
+    let q = query(collection(db,"workers"), where("category","==",cat), where("approved","==",true));
+    let snap = await getDocs(q);
+    if(snap.empty) { workersDiv.innerHTML = `<div class="card"><p>⚠️ لا يوجد صنايعية متاحون حالياً لهذه الخدمة.</p></div>`; return; }
+    let html = "";
+    snap.forEach(d => {
+      let w = d.data();
+      let statusClass = w.status === "busy" ? "🔴 مشغول" : "🟢 متاح";
+      let ratingPoints = w.ratingPoints || 0;
+      html += `
+        <div class="card worker-card">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <i class="fas fa-user-hard-hat" style="color:#f59e0b;"></i>
+            <h3 style="margin:0; font-size:1.1rem;">${escapeHtml(w.name)}</h3>
+            <span class="rating-badge"><i class="fas fa-star"></i> ${ratingPoints} نقطة</span>
+          </div>
+          <p style="font-size:0.85rem;"><i class="fas fa-info-circle"></i> ${escapeHtml(w.bio || "صنايعي محترف")}</p>
+          <p style="font-size:0.85rem;"><i class="fas fa-circle"></i> الحالة: <span class="${w.status === 'busy' ? 'busy' : 'available'}">${statusClass}</span></p>
+          <button onclick="showContact('${escapeAttr(w.phone)}','${escapeAttr(w.address)}')" style="padding:10px; font-size:0.85rem;"><i class="fas fa-phone-alt"></i> عرض التواصل</button>
+          <div class="rating-section">
+            <div class="rating-title"><i class="fas fa-star-of-life"></i> تقييم الصنايعي (مع ذكر السبب)</div>
+            <div class="rating-buttons-group">
+              <button class="rating-up" onclick="requestRating('${d.id}', '${escapeAttr(w.name)}', 1)" style="padding:10px;"><i class="fas fa-thumbs-up"></i> +1 نقطة</button>
+              <button class="rating-down" onclick="requestRating('${d.id}', '${escapeAttr(w.name)}', -1)" style="padding:10px;"><i class="fas fa-thumbs-down"></i> -1 نقطة</button>
+            </div>
+            <input type="tel" id="clientPhone_${d.id}" class="client-phone-input" placeholder="رقم هاتفك (11 رقم)" maxlength="11" style="margin-bottom:8px; font-size:0.85rem;">
+            <textarea id="ratingReason_${d.id}" rows="2" class="reason-input" placeholder="سبب التقييم (مثال: عمل ممتاز، تأخر، جودة سيئة...)" style="font-size:0.85rem;"></textarea>
+          </div>
+        </div>`;
+    });
+    workersDiv.innerHTML = html;
+  } catch(e) { showToast("خطأ في التحميل", true); }
+};
+
+window.requestRating = async function(workerId, workerName, delta) {
+  const phoneInput = document.getElementById(`clientPhone_${workerId}`);
+  const reasonTextarea = document.getElementById(`ratingReason_${workerId}`);
+  if(!phoneInput || !phoneInput.value.trim()) { showToast("يرجى إدخال رقم هاتفك (11 رقم)", true); return; }
+  const clientPhone = phoneInput.value.trim();
+  if(!validatePhone(clientPhone)) { showToast("رقم الهاتف يجب أن يكون 11 رقمًا", true); return; }
+  const reason = reasonTextarea ? reasonTextarea.value.trim() : "لا يوجد سبب";
+  if(!reason) { showToast("يرجى كتابة سبب التقييم", true); return; }
+  
+  try {
+    const existingQuery = query(collection(db,"ratingRequests"), where("workerId","==",workerId), where("clientPhone","==",clientPhone));
+    const existingSnap = await getDocs(existingQuery);
+    let hasExisting = false;
+    existingSnap.forEach(docSnap => {
+      const stat = docSnap.data().status;
+      if(stat === "approved" || stat === "pending") hasExisting = true;
+    });
+    if(hasExisting) { showToast("⚠️ سبق لك تقييم هذا الصنايعي من قبل", true); return; }
+    
+    await addDoc(collection(db,"ratingRequests"), {
+      workerId, workerName, clientPhone, delta, reason,
+      status: "pending", createdAt: new Date().toISOString()
+    });
+    showToast(`✅ تم إرسال طلب تقييم (${delta === 1 ? '+1' : '-1'} نقطة) إلى الأدمن`, false);
+    phoneInput.value = '';
+    if(reasonTextarea) reasonTextarea.value = '';
+  } catch(e) { showToast("فشل إرسال طلب التقييم", true); }
+};
+
+window.sendInquiry = async function() {
+  const msg = document.getElementById("inquiryMsg").value.trim();
+  const phone = document.getElementById("inquiryPhone").value.trim();
+  if(!msg) { showToast("يرجى كتابة الاستفسار", true); return; }
+  if(!validatePhone(phone)) { showToast("رقم الهاتف 11 رقمًا", true); return; }
+  try {
+    await addDoc(collection(db,"inquiries"), { message: msg, clientPhone: phone, status: "unread", createdAt: new Date().toISOString() });
+    showToast("📨 تم إرسال استفسارك إلى الأدمن", false);
+    document.getElementById("inquiryMsg").value = ""; document.getElementById("inquiryPhone").value = "";
+  } catch(e) { showToast("فشل الإرسال", true); }
+};
+
+window.showContact = (p, a) => { showToast(`📞 ${p}  |  📍 ${a}`); };
+function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+function escapeAttr(str) { return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function generatePin(){ return Math.floor(10000 + Math.random() * 90000).toString(); }
+
+window.registerWorker = async function() {
+  let name = document.getElementById("name").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let address = document.getElementById("address").value.trim();
+  let category = document.getElementById("category").value;
+  let bio = document.getElementById("bio").value.trim();
+  if(!name || !phone || !address || !bio) { showToast("يرجى ملء جميع الحقول", true); return; }
+  if(!validatePhone(phone)) { showToast("رقم الهاتف يجب أن يكون 11 رقمًا", true); return; }
+  const phoneQuery = query(collection(db,"workers"), where("phone","==",phone));
+  const existingWorker = await getDocs(phoneQuery);
+  if(!existingWorker.empty) { showToast("⚠️ رقم الهاتف مسجل بالفعل", true); return; }
+  let pin = generatePin();
+  try {
+    await addDoc(collection(db,"workers"),{ name, phone, address, category, bio, pin, status:"available", approved:false, ratingPoints:0 });
+    showToast(`✅ تم التسجيل! الكود السري (5 أرقام): ${pin} — احفظه`, false, 10000);
+    document.getElementById("name").value = ""; document.getElementById("phone").value = ""; document.getElementById("address").value = ""; document.getElementById("bio").value = "";
+    show("home");
+  } catch(e) { showToast("فشل التسجيل", true); }
+};
+
+window.workerLogin = async function() {
+  let phone = document.getElementById("loginPhone").value.trim();
+  let pin = document.getElementById("loginPin").value.trim();
+  if(!phone || !pin) { showToast("أدخل رقم الهاتف والكود السري", true); return; }
+  if(!validatePhone(phone)) { showToast("رقم الهاتف 11 رقمًا", true); return; }
+  try {
+    let q = query(collection(db,"workers"), where("phone","==",phone), where("pin","==",pin));
+    let snap = await getDocs(q);
+    if(snap.empty) { showToast("بيانات غير صحيحة أو لم يتم قبولك بعد", true); return; }
+    let docData = snap.docs[0];
+    let workerData = docData.data();
+    if(!workerData.approved) { showToast("حسابك لم تتم الموافقة عليه بعد", true); return; }
+    currentWorkerId = docData.id;
+    document.getElementById("workerName").innerHTML = `<i class="fas fa-id-badge"></i> ${escapeHtml(workerData.name)}`;
+    let statusText = workerData.status === "busy" ? "🔴 مشغول" : "🟢 متاح";
+    document.getElementById("workerStatus").innerHTML = `الحالية: ${statusText}`;
+    document.getElementById("dashboardRating").innerText = workerData.ratingPoints || 0;
+    document.getElementById("loginPhone").value = ""; document.getElementById("loginPin").value = "";
+    show("workerDash");
+  } catch(e) { showToast("خطأ بالدخول", true); }
+};
+
+window.setStatus = async function(status) {
+  if(!currentWorkerId) { showToast("يرجى تسجيل الدخول مجدداً", true); show("home"); return; }
+  try {
+    await updateDoc(doc(db,"workers",currentWorkerId), { status });
+    let newStatusTxt = status === "busy" ? "🔴 مشغول" : "🟢 متاح";
+    document.getElementById("workerStatus").innerHTML = `الحالية: ${newStatusTxt}`;
+    showToast(`تم تغيير الحالة إلى ${status === "busy" ? "مشغول" : "متاح"}`, false);
+  } catch(e) { showToast("فشل تحديث الحالة", true); }
+};
+
+window.logoutWorker = function() { currentWorkerId = null; showToast("تم تسجيل الخروج", false); show("home"); };
+
+// Admin functions
+window.checkAdmin = function() {
+  let code = document.getElementById("adminCode").value;
+  if(code === "8080") { document.getElementById("adminCode").value = ""; show("admin"); loadRequests(); } 
+  else { showToast("كود أدمن غير صحيح", true); }
+};
+window.loadRequests = async function() { 
+  const adminDiv = document.getElementById("adminContent");
+  adminDiv.innerHTML = `<div style="text-align:center;"><i class="fas fa-spinner fa-pulse"></i> تحميل...</div>`;
+  try {
+    let q = query(collection(db,"workers"), where("approved","==",false));
+    let snap = await getDocs(q);
+    if(snap.empty) { adminDiv.innerHTML = `<div class="card">✨ لا توجد طلبات تسجيل</div>`; return; }
+    let html = `<h3>طلبات الموافقة</h3>`;
+    snap.forEach(d => { let w = d.data(); html += `<div class="admin-row"><div class="admin-info"><strong>${escapeHtml(w.name)}</strong><br>📞 ${escapeHtml(w.phone)}<br>📍 ${escapeHtml(w.address)}<br>🛠️ ${escapeHtml(w.category)}</div><div class="admin-actions"><button onclick="approve('${d.id}')" style="background:#2e7d32;">قبول</button><button onclick="reject('${d.id}')" style="background:#b91c1c;">رفض</button></div></div>`; });
+    adminDiv.innerHTML = html;
+  } catch(e) { adminDiv.innerHTML = `<div class="card">خطأ</div>`; }
+};
+window.loadAll = async function() { const adminDiv = document.getElementById("adminContent"); adminDiv.innerHTML = `<div style="text-align:center;">تحميل...</div>`; try { let snap = await getDocs(collection(db,"workers")); if(snap.empty) { adminDiv.innerHTML = `<div class="card">لا يوجد صنايعية</div>`; return; } let html = `<h3>جميع الصنايعية (${snap.size})</h3>`; snap.forEach(d => { let w = d.data(); html += `<div class="admin-row"><div class="admin-info"><strong>${escapeHtml(w.name)}</strong><br>📞 ${escapeHtml(w.phone)} | ⭐ ${w.ratingPoints || 0} نقطة<br>🔑 ${w.pin}</div><div class="admin-actions"><button onclick="removeWorker('${d.id}')" style="background:#b91c1c;">حذف</button></div></div>`; }); adminDiv.innerHTML = html; } catch(e) { adminDiv.innerHTML = `<div class="card">خطأ</div>`; } };
+window.loadRatingRequests = async function() { const adminDiv = document.getElementById("adminContent"); adminDiv.innerHTML = `<div style="text-align:center;">تحميل...</div>`; try { let q = query(collection(db,"ratingRequests"), where("status","==","pending")); let snap = await getDocs(q); if(snap.empty) { adminDiv.innerHTML = `<div class="card">لا توجد طلبات تقييم</div>`; return; } let html = `<h3>طلبات التقييم</h3>`; for(const docSnap of snap.docs) { const req = docSnap.data(); html += `<div class="admin-row"><div class="admin-info"><strong>${escapeHtml(req.workerName)}</strong><br>العميل: ${escapeHtml(req.clientPhone)}<br>السبب: ${escapeHtml(req.reason)}<br>التغيير: ${req.delta === 1 ? '+1' : '-1'}</div><div class="admin-actions"><button onclick="approveRating('${docSnap.id}', '${req.workerId}', ${req.delta})" style="background:#2e7d32;">موافقة</button><button onclick="rejectRating('${docSnap.id}')" style="background:#b91c1c;">رفض</button></div></div>`; } adminDiv.innerHTML = html; } catch(e) { adminDiv.innerHTML = `<div class="card">خطأ</div>`; } };
+window.loadInquiries = async function() { const adminDiv = document.getElementById("adminContent"); adminDiv.innerHTML = `<div style="text-align:center;">تحميل...</div>`; try { let q = query(collection(db,"inquiries"), orderBy("createdAt","desc")); let snap = await getDocs(q); if(snap.empty) { adminDiv.innerHTML = `<div class="card">لا توجد استفسارات</div>`; return; } let html = `<h3>استفسارات العملاء</h3>`; for(const docSnap of snap.docs) { const inq = docSnap.data(); html += `<div class="admin-row"><div class="admin-info"><strong>رقم العميل:</strong> ${escapeHtml(inq.clientPhone)}<br>${escapeHtml(inq.message)}<br><small>${inq.createdAt}</small></div><div class="admin-actions"><button onclick="deleteInquiry('${docSnap.id}')" style="background:#b91c1c;">حذف</button></div></div>`; } adminDiv.innerHTML = html; } catch(e) { adminDiv.innerHTML = `<div class="card">خطأ</div>`; } };
+window.approve = async (id) => { try { await updateDoc(doc(db,"workers",id), { approved: true }); showToast("تم القبول", false); loadRequests(); } catch(e) { showToast("فشل", true); } };
+window.reject = async (id) => { try { await deleteDoc(doc(db,"workers",id)); showToast("تم الرفض", false); loadRequests(); } catch(e) { showToast("فشل", true); } };
+window.removeWorker = async (id) => { if(confirm("حذف؟")) { try { await deleteDoc(doc(db,"workers",id)); showToast("تم الحذف", false); loadAll(); } catch(e) { showToast("فشل", true); } } };
+window.approveRating = async (requestId, workerId, delta) => { try { const workerRef = doc(db,"workers",workerId); const workerSnap = await getDoc(workerRef); const currentPoints = workerSnap.data().ratingPoints || 0; await updateDoc(workerRef, { ratingPoints: currentPoints + delta }); await updateDoc(doc(db,"ratingRequests", requestId), { status: "approved" }); showToast("تم تحديث النقاط", false); loadRatingRequests(); } catch(e) { showToast("فشل", true); } };
+window.rejectRating = async (requestId) => { try { await updateDoc(doc(db,"ratingRequests", requestId), { status: "rejected" }); showToast("تم الرفض", false); loadRatingRequests(); } catch(e) { showToast("فشل", true); } };
+window.deleteInquiry = async (id) => { try { await deleteDoc(doc(db,"inquiries",id)); showToast("تم الحذف", false); loadInquiries(); } catch(e) { showToast("فشل", true); } };
+window.adminLogout = function() { showToast("خروج", false); show("home"); };
+
+loadAnnouncement();
+setInterval(async () => {
+  if(currentWorkerId && document.getElementById("workerDash") && !document.getElementById("workerDash").classList.contains("hidden")) {
+    try { const ref = doc(db,"workers",currentWorkerId); const snap = await getDoc(ref); if(snap.exists()) { document.getElementById("dashboardRating").innerText = snap.data().ratingPoints || 0; } } catch(e) {}
+  }
+}, 3000);
+</script>
+</body>
+</html>
